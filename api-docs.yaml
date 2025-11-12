@@ -1,0 +1,77 @@
+openapi: 3.0.0
+info:
+  title: ToDo List API
+  version: 1.0.0
+  description: API sederhana untuk mengelola daftar tugas (ToDo List)
+servers:
+  - url: http://localhost:3000
+paths:
+  /tasks:
+    get:
+      summary: Menampilkan semua tugas
+      responses:
+        '200':
+          description: Daftar semua tugas
+    post:
+      summary: Menambahkan tugas baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                completed:
+                  type: boolean
+      responses:
+        '201':
+          description: Tugas berhasil ditambahkan
+  /tasks/{id}:
+    get:
+      summary: Menampilkan tugas berdasarkan ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Detail tugas
+        '404':
+          description: Tugas tidak ditemukan
+    put:
+      summary: Mengupdate tugas berdasarkan ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                completed:
+                  type: boolean
+      responses:
+        '200':
+          description: Tugas berhasil diupdate
+    delete:
+      summary: Menghapus tugas berdasarkan ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Tugas berhasil dihapus
